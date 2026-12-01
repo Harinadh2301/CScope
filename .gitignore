@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+*.log
+*.vsix
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+.vscode-test/
+out/

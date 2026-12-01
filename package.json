@@ -1,0 +1,108 @@
+{
+  "name": "cscope-memory-visualizer",
+  "displayName": "CScope C Visualizer",
+  "description": "Step through C/C++ programs with live code, variables, call stack, and output.",
+  "version": "0.1.45",
+  "publisher": "cscope-dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Harinadh2301/CScope.git"
+  },
+  "homepage": "https://github.com/Harinadh2301/CScope#readme",
+  "bugs": {
+    "url": "https://github.com/Harinadh2301/CScope/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Visualization",
+    "Education"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onCommand:cscope.visualizeRun",
+    "onCommand:cscope.analyzeRun",
+    "onCommand:cscope.stopRun"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cscope.visualizeRun",
+        "title": "CScope: Visualize Run"
+      },
+      {
+        "command": "cscope.analyzeRun",
+        "title": "CScope: Analyze Run with Sanitizers"
+      },
+      {
+        "command": "cscope.stopRun",
+        "title": "CScope: Stop Visualize Run"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "cscope.visualizeRun",
+          "when": "resourceLangId == c || resourceLangId == cpp",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CScope",
+      "properties": {
+        "cscope.gdbPath": {
+          "type": "string",
+          "default": "gdb",
+          "description": "Path to GDB with MI2 support."
+        },
+        "cscope.compilerPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional C/C++ compiler path. Empty selects gcc or g++ from PATH."
+        },
+        "cscope.buildCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Optional configured project build command (for example cmake, make, or ninja). Used by the configured build profile."
+        },
+        "cscope.buildArgs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Arguments passed directly to cscope.buildCommand, for example [\"--build\", \"build\"]."
+        },
+        "cscope.programPath": {
+          "type": "string",
+          "default": "",
+          "description": "Executable path relative to the configured working directory. Enables the configured build and existing executable profiles."
+        },
+        "cscope.workingDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Optional build and program working directory relative to the workspace root."
+        },
+        "cscope.maxSourceFiles": {
+          "type": "number",
+          "default": 100,
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Maximum C/C++ files included in the simple workspace build."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1"
+  },
+  "overrides": {
+    "minimatch": "^11.0.10"
+  },
+  "license": "MIT"
+}
