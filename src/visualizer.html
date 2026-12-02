@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' __CSP_SOURCE__; script-src 'nonce-__NONCE__' __CSP_SOURCE__">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CScope Visualizer</title>
+  <link rel="stylesheet" href="__CSS_URI__">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand"><span class="brandMark">C</span><span>CScope Visualizer</span></div>
+    <div class="controls" role="group" aria-label="Trace controls">
+      <button id="prev" class="iconButton" title="Previous recorded step" aria-label="Previous step">‹</button>
+      <button id="play" class="actionButton primary" title="Run the program" disabled><span class="buttonIcon">▶</span><span id="playLabel">Run all</span></button>
+      <button id="step" class="actionButton" title="Go to the next step"><span class="buttonIcon">›</span> Next</button>
+      <button id="stop" class="iconButton stopButton" title="Stop program" aria-label="Stop program">■</button>
+    </div>
+    <div class="runInfo">
+      <span id="stepBadge" class="stepBadge">Waiting</span>
+      <span id="status" class="status" title=""></span>
+      <button id="fullscreen" class="fullscreenButton" title="Toggle full screen" aria-label="Toggle full screen">⛶</button>
+    </div>
+  </header>
+  <nav class="stepProgress" id="progressSteps" aria-label="Execution progress"></nav>
+
+  <main class="layout">
+    <section class="source panel">
+      <div class="panelHeading sourceHeading">
+        <div><span class="headingTitle">Code</span></div>
+        <span id="stale" class="stale"></span>
+      </div>
+      <div id="tabs" class="tabs" role="tablist" aria-label="Source files"></div>
+      <div class="editor">
+        <pre id="render" aria-hidden="true"></pre>
+        <textarea id="edit" class="editbox" spellcheck="false" aria-label="Editable source code" autocapitalize="off" autocomplete="off"></textarea>
+      </div>
+      <section class="explanationPanel" aria-live="polite">
+        <div class="sectionTitle">Explanation</div>
+        <div id="explanation" class="explanationText">Step through the program to see what each line does.</div>
+      </section>
+    </section>
+
+    <section class="inspector panel">
+      <div class="ioPanels">
+        <section class="outputPanel">
+          <div class="sectionTitle">Output</div>
+          <pre id="programOutput" class="terminalOutput">Program output will appear here.</pre>
+        </section>
+        <section class="inputPanel">
+          <label class="sectionTitle" for="stdinInput">Input</label>
+          <textarea id="stdinInput" class="stdinInput" spellcheck="false" aria-label="Program input" placeholder="Type stdin here, one line at a time"></textarea>
+          <div id="inputHint" class="inputHint">Input is sent when you start the run.</div>
+        </section>
+      </div>
+      <section class="memoryPanel">
+        <div class="sectionTitle">Memory</div>
+        <div id="memoryCanvas" class="memoryCanvas" aria-label="Call frames and variables"></div>
+      </section>
+    </section>
+  </main>
+
+  <script nonce="__NONCE__" src="__SCRIPT_URI__"></script>
+</body>
+</html>
