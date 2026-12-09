@@ -1,0 +1,43 @@
+name: Publish to VS Code Marketplace
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      # Use the source archive because actions/checkout does not currently
+      # resolve this repository's SHA-256 commit IDs.
+      - name: Download source archive
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/cscope-source.tar.gz"
+          curl --fail --location --retry 3 \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/archive/$GITHUB_SHA.tar.gz" \
+            --output "$archive"
+          tar --extract --gzip --file "$archive" \
+            --directory "$GITHUB_WORKSPACE" --strip-components=1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Publish extension
+        run: npx @vscode/vsce publish --oidc
