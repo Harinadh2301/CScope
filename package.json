@@ -1,8 +1,9 @@
 {
   "name": "cscope-memory-visualizer",
-  "displayName": "CScope C Visualizer",
+  "displayName": "cViz",
   "description": "Step through C/C++ programs with live code, variables, call stack, and output.",
-  "version": "0.1.45",
+  "version": "0.1.46",
+  "author": "Harinadh",
   "publisher": "cscope-dev",
   "repository": {
     "type": "git",

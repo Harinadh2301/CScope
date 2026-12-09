@@ -1,4 +1,4 @@
-# CScope C Visualizer
+# cViz
 
 A beta VS Code extension for stepping through local C/C++ runs in an editable source-and-state view.
 
@@ -56,9 +56,9 @@ Requirements: Node.js/npm for packaging and GCC/G++ plus GDB for tracing program
 npm install
 npm test
 npm run package
-code --install-extension .\cscope-memory-visualizer-0.1.45.vsix
+code --install-extension .\cscope-memory-visualizer-0.1.46.vsix
 ```
 
-The multi-file example is included for local verification. This release was also exercised in the VS Code extension host on Windows with GCC/GDB using stdin, multiple C files, stepping, output capture, and memory snapshots. Automated checks cover argument parsing, GDB/MI path quoting, main-function detection, and sanitizer location mapping. Publishing to the Marketplace requires a registered publisher account and the public repository URL in package metadata; this project is packaged as a local VSIX and is not published automatically.
+The multi-file example is included for local verification. CScope is published to the Visual Studio Marketplace under the stable publisher ID `cscope-dev`; tagged releases are published by the GitHub Actions workflow.
 
 The project includes feasibility notes in `docs/spike-notes.md` for environment details and the original architecture experiments.

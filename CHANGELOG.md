@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.46
+- Rename the Marketplace display title to cViz and add Harinadh as the author.
+
 ## 0.1.45
 - Add the project repository, homepage, and issue tracker metadata for distribution.
 
