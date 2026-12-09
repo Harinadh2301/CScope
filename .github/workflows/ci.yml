@@ -13,8 +13,17 @@ jobs:
   test-and-package:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
+      # actions/checkout currently cannot fetch this repository's SHA-256 object IDs.
+      # Download the exact event commit as a source archive instead.
+      - name: Download source archive
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/cscope-source.tar.gz"
+          curl --fail --location --retry 3 \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/archive/$GITHUB_SHA.tar.gz" \
+            --output "$archive"
+          tar --extract --gzip --file "$archive" \
+            --directory "$GITHUB_WORKSPACE" --strip-components=1
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
