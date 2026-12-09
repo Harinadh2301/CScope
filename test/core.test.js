@@ -34,3 +34,17 @@ test('maps UBSan reports and ignores files outside the workspace', () => {
   assert.equal(findings.length, 1);
   assert.equal(findings[0].kind, 'undefined-behavior');
 });
+
+test('maps Windows sanitizer paths when running on a non-Windows host', () => {
+  const root = 'C:\\Users\\Jane Doe\\project';
+  const inside = 'C:\\Users\\Jane Doe\\project\\src\\main.c';
+  const outside = 'C:\\Users\\Jane Doe\\project-copy\\other.c';
+  const findings = parseSanitizerFindings(
+    `ERROR: AddressSanitizer: heap-buffer-overflow\n    #0 0x123 in main ${inside}:18:7\n    #1 0x456 in helper ${outside}:2:1`,
+    root
+  );
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].file, inside);
+  assert.equal(findings[0].line, 18);
+  assert.equal(findings[0].column, 7);
+});
