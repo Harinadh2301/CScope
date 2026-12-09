@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.47
+- Capitalize the Marketplace display title as CViz.
+
 ## 0.1.46
 - Rename the Marketplace display title to cViz and add Harinadh as the author.
 

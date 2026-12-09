@@ -1,8 +1,8 @@
 {
   "name": "cscope-memory-visualizer",
-  "displayName": "cViz",
+  "displayName": "CViz",
   "description": "Step through C/C++ programs with live code, variables, call stack, and output.",
-  "version": "0.1.46",
+  "version": "0.1.47",
   "author": "Harinadh",
   "publisher": "cscope-dev",
   "repository": {
@@ -71,7 +71,9 @@
         },
         "cscope.buildArgs": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "default": [],
           "description": "Arguments passed directly to cscope.buildCommand, for example [\"--build\", \"build\"]."
         },

@@ -1,4 +1,4 @@
-# cViz
+# CViz
 
 A beta VS Code extension for stepping through local C/C++ runs in an editable source-and-state view.
 
@@ -56,7 +56,7 @@ Requirements: Node.js/npm for packaging and GCC/G++ plus GDB for tracing program
 npm install
 npm test
 npm run package
-code --install-extension .\cscope-memory-visualizer-0.1.46.vsix
+code --install-extension .\cscope-memory-visualizer-0.1.47.vsix
 ```
 
 The multi-file example is included for local verification. CScope is published to the Visual Studio Marketplace under the stable publisher ID `cscope-dev`; tagged releases are published by the GitHub Actions workflow.
